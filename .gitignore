@@ -27,6 +27,12 @@ dist-ssr
 .env
 .env.local
 .env.*.local
+worker/.dev.vars
+.dev.vars
+
+# Cloudflare Wrangler local state
+.wrangler/
+worker/.wrangler/
 
 # AI and IDE specific folders
 .claude/

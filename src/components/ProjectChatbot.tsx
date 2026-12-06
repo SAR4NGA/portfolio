@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { MessageCircle, X, Send, Bot } from 'lucide-react'
 import { sendMessage, type ChatMessage } from '../services/groqChat'
+import { primeSession } from '../services/aiSession'
 
 interface DisplayMessage {
   id: string
@@ -58,6 +59,14 @@ export default function ProjectChatbot() {
   useEffect(() => {
     if (isOpen && inputRef.current) {
       inputRef.current.focus()
+    }
+  }, [isOpen])
+
+  // Kick off the provider race as soon as the chatbot is opened, so the
+  // fastest healthy AI is already selected before the user sends anything.
+  useEffect(() => {
+    if (isOpen) {
+      void primeSession()
     }
   }, [isOpen])
 
