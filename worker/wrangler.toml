@@ -1,0 +1,10 @@
+name = "portfolio-chat-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-03-01"
+workers_dev = true
+
+[vars]
+# Non-secret defaults. Secrets are set with `wrangler secret put`.
+ALLOWED_ORIGINS = "https://pasindusaranga.me,https://www.pasindusaranga.me,https://sar4nga.github.io,http://localhost:3000,http://localhost:5173"
+GEMINI_MODEL = "gemini-3.6-flash"
+OPENROUTER_MODEL = "nvidia/nemotron-3.5-lightning:free"

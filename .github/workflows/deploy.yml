@@ -31,7 +31,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}
+          # Public endpoint only (no API keys). Set this in GitHub repo Variables.
+          VITE_CHAT_API_URL: ${{ vars.VITE_CHAT_API_URL }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
