@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import Navbar from './components/Navbar'
+import ScrollToTopButton from './components/ScrollToTopButton'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
@@ -49,6 +50,7 @@ export default function App() {
       >
         <style>{`:root.dark { --page-bg: var(--dark-bg-main); } :root:not(.dark) { --page-bg: white; }`}</style>
         <Navbar />
+        <ScrollToTopButton />
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
