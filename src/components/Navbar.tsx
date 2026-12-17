@@ -127,8 +127,8 @@ export default function Navbar() {
       <div className="relative mx-auto flex max-w-5xl items-center justify-center px-6 py-3">
 
         <div className="hidden items-center gap-3 md:flex">
-          {/* Pill container — matches Skills section tab style */}
-          <div className="pointer-events-auto inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-gray-200 bg-white p-1 dark:border-gray-700 dark:bg-gray-900">
+          {/* Glassy pop-out pill container */}
+          <div className="pointer-events-auto inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-white/65 bg-white/60 p-1 backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 hover:-translate-y-0.5 shadow-[0_12px_28px_-6px_rgba(15,23,42,0.18),0_4px_10px_-2px_rgba(15,23,42,0.08),0_0_0_1px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_36px_-6px_rgba(15,23,42,0.22),0_6px_14px_-2px_rgba(59,130,246,0.14),0_0_0_1px_rgba(15,23,42,0.1)] dark:border-white/15 dark:bg-slate-900/58 dark:shadow-[0_14px_34px_-6px_rgba(0,0,0,0.8),0_6px_18px_-4px_rgba(59,130,246,0.18),0_0_0_1px_rgba(0,0,0,0.45)] dark:hover:shadow-[0_20px_42px_-6px_rgba(0,0,0,0.88),0_8px_24px_-4px_rgba(59,130,246,0.24),0_0_0_1px_rgba(255,255,255,0.12)]">
             {navLinks.map(link => {
               const isActive = activeSection === link.id
 
@@ -136,15 +136,15 @@ export default function Navbar() {
                 <button
                   key={link.href}
                   onClick={() => isHome ? scrollTo(link.href) : (window.location.href = `/${link.href}`)}
-                  className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                  className={`relative inline-flex items-center justify-center rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                     isActive
-                      ? 'text-gray-900 dark:text-white'
-                      : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
+                      ? 'text-black dark:text-white'
+                      : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200'
                   }`}
                 >
                   <span className="relative z-10">{link.label}</span>
                   <motion.div
-                    className="absolute bottom-0 h-0.5 rounded-full bg-gray-900 dark:bg-white"
+                    className="absolute bottom-0 h-0.5 rounded-full bg-black dark:bg-white"
                     style={{
                       left: derivedRef.current[link.id].left,
                       width: derivedRef.current[link.id].width,
@@ -157,24 +157,24 @@ export default function Navbar() {
 
           <button
             onClick={toggleTheme}
-            className="pointer-events-auto rounded-full p-2 text-gray-500 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+            className="pointer-events-auto rounded-full border border-white/65 bg-white/60 p-2.5 text-gray-600 backdrop-blur-xl backdrop-saturate-150 transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:text-gray-900 shadow-[0_12px_28px_-6px_rgba(15,23,42,0.18),0_4px_10px_-2px_rgba(15,23,42,0.08),0_0_0_1px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_36px_-6px_rgba(15,23,42,0.22),0_6px_14px_-2px_rgba(59,130,246,0.14),0_0_0_1px_rgba(15,23,42,0.1)] dark:border-white/15 dark:bg-slate-900/58 dark:text-gray-300 dark:hover:text-white dark:shadow-[0_14px_34px_-6px_rgba(0,0,0,0.8),0_6px_18px_-4px_rgba(59,130,246,0.18),0_0_0_1px_rgba(0,0,0,0.45)] dark:hover:shadow-[0_20px_42px_-6px_rgba(0,0,0,0.88),0_8px_24px_-4px_rgba(59,130,246,0.24),0_0_0_1px_rgba(255,255,255,0.12)]"
             aria-label="Toggle theme"
           >
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
         </div>
 
-        <div className="pointer-events-auto flex items-center gap-2 md:hidden">
+        <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-white/65 bg-white/60 p-1 backdrop-blur-xl backdrop-saturate-150 shadow-[0_12px_28px_-6px_rgba(15,23,42,0.18),0_4px_10px_-2px_rgba(15,23,42,0.08),0_0_0_1px_rgba(15,23,42,0.08)] dark:border-white/15 dark:bg-slate-900/58 dark:shadow-[0_14px_34px_-6px_rgba(0,0,0,0.8),0_6px_18px_-4px_rgba(59,130,246,0.18),0_0_0_1px_rgba(0,0,0,0.45)] md:hidden">
           <button
             onClick={toggleTheme}
-            className="rounded-lg p-1.5 min-h-[36px] min-w-[36px] text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+            className="rounded-full p-1.5 min-h-[36px] min-w-[36px] inline-flex items-center justify-center text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
             aria-label="Toggle theme"
           >
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="rounded-lg p-1.5 min-h-[36px] min-w-[36px] text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+            className="rounded-full p-1.5 min-h-[36px] min-w-[36px] inline-flex items-center justify-center text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
             aria-label="Toggle menu"
           >
             {mobileOpen ? <X size={18} /> : <Menu size={18} />}
@@ -183,7 +183,7 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="pointer-events-auto border-t border-gray-200 bg-white/80 backdrop-blur-md px-6 pb-4 pt-2 dark:border-gray-800 dark:bg-black/80 md:hidden">
+        <div className="pointer-events-auto mx-4 mt-1 rounded-2xl border border-white/65 bg-white/60 p-2 backdrop-blur-xl backdrop-saturate-150 shadow-[0_18px_36px_-6px_rgba(15,23,42,0.22),0_0_0_1px_rgba(15,23,42,0.08)] dark:border-white/15 dark:bg-slate-900/58 dark:shadow-[0_20px_42px_-6px_rgba(0,0,0,0.88),0_8px_24px_-4px_rgba(59,130,246,0.24),0_0_0_1px_rgba(0,0,0,0.45)] md:hidden">
           {navLinks.map(link => {
             const isActive = activeSection === link.id
             return (
@@ -193,10 +193,10 @@ export default function Navbar() {
                   setMobileOpen(false)
                   isHome ? scrollTo(link.href) : (window.location.href = `/${link.href}`)
                 }}
-                className={`block w-full text-left py-2 text-base ${
+                className={`block w-full rounded-xl px-3.5 py-2.5 text-left text-base font-medium transition-colors ${
                   isActive
-                    ? 'text-blue-600 dark:text-blue-400'
-                    : 'text-gray-600 dark:text-gray-400'
+                    ? 'text-black dark:text-white'
+                    : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200'
                 }`}
               >
                 {link.label}
